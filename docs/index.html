@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shorouk 🎁</title>
+<meta property="og:title" content="For Shorouk 🎁">
+<meta property="og:description" content="A little surprise for the Queen of December 👑 Tap to open it">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://YOUR-LINK-HERE/pic1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="For Shorouk 🎁">
+<meta name="twitter:description" content="A little surprise for the Queen of December 👑">
+<meta name="twitter:image" content="https://YOUR-LINK-HERE/pic1.jpg">
+<link rel="icon" href="pic1.jpg">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Quicksand:wght@500;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Quicksand',sans-serif}
+body{background:#1A0A12;color:white;text-align:center;overflow-x:hidden}
+section{min-height:100vh;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+section.active{display:flex}
+.pink{background:#FFD6E8;color:#1A0A12}
+h1{font-family:'Baloo 2';font-size:42px;line-height:1.1}
+h2{font-family:'Baloo 2';font-size:32px;margin:12px 0}
+p{font-size:18px;line-height:1.6;max-width:520px}
+.btn{background:#FF2E7E;color:white;border:none;padding:16px 28px;border-radius:999px;font-size:18px;font-weight:700;margin-top:20px;cursor:pointer;box-shadow:0 10px 25px rgba(255,46,126,.4)}
+.btn:active{transform:scale(.96)}
+.gift{font-size:110px;animation:bounce 1.2s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.cake{font-size:100px}
+.candles{display:flex;gap:16px;justify-content:center;margin:10px 0 0}
+.candle{font-size:38px;cursor:pointer}
+.candle.off{opacity:.25;filter:grayscale(1)}
+.balloons{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.balloon{font-size:70px;cursor:pointer}
+.msg{background:#2A1420;padding:16px;border-radius:16px;margin:10px 0;max-width:520px;display:none}
+.msg.show{display:block}
+video{width:100%;max-width:420px;border-radius:20px;margin-top:16px}
+.letter-box{background:#FFF6E5;color:#333;padding:22px;border-radius:20px;max-width:560px;text-align:left;min-height:260px;font-size:17px;line-height:1.7;white-space:pre-wrap}
+.envelope{font-size:90px;cursor:pointer}
+.letters{text-align:left;max-width:520px;width:100%;margin-top:16px}
+.letter{background:#2A1420;padding:14px 16px;border-radius:16px;margin:10px 0}
+.letter b{color:#FF6AAE;font-size:22px}
+.final{font-size:70px}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{position:absolute;animation:float 4s linear infinite}
+@keyframes float{0%{transform:translateY(100vh) rotate(0)}100%{transform:translateY(-10vh) rotate(360deg)}}
+.small{font-size:14px;opacity:.8;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+
+<!-- 1 GIFT -->
+<section class="pink active" id="s1">
+<div class="gift">🎁</div>
+<h1>For Shorouk</h1>
+<p>A little surprise, made just for you.</p>
+<button class="btn" onclick="go(2)">Unwrap it 🎁</button>
+</section>
+
+<!-- 2 WELCOME -->
+<section id="s2">
+<h1>It's your birthday! Yay!!! 🎉</h1>
+<p>Queen of December & Queen of 24 👑</p>
+<p style="margin-top:10px">I made this whole website just for you. Ready?</p>
+<button class="btn" onclick="go(3)">Start 💖</button>
+</section>
+
+<!-- 3 CAKE -->
+<section id="s3">
+<h2>Cake first. Obviously 🎂</h2>
+<p>Tap the 3 candles to blow them out!</p>
+<div class="cake">🎂</div>
+<div class="candles">
+<span class="candle" onclick="blow(this)">🕯️</span>
+<span class="candle" onclick="blow(this)">🕯️</span>
+<span class="candle" onclick="blow(this)">🕯️</span>
+</div>
+<p id="cakeMsg" style="margin-top:16px;font-weight:700"></p>
+<button class="btn" id="toBalloons" style="display:none" onclick="go(4)">Pop the balloons 🎈</button>
+</section>
+
+<!-- 4 BALLOONS -->
+<section id="s4">
+<h2>Pop the balloons 🎈</h2>
+<p>Each one has a little truth about you.</p>
+<div class="balloons">
+<span class="balloon" onclick="pop(this,'b1')">🎈</span>
+<span class="balloon" onclick="pop(this,'b2')">🎈</span>
+<span class="balloon" onclick="pop(this,'b3')">🎈</span>
+</div>
+<div class="msg" id="b1">You're my favorite person to do absolutely nothing with</div>
+<div class="msg" id="b2">Honestly, everything's just better with you around</div>
+<div class="msg" id="b3">Even the boring plans become my favorite memories with you</div>
+<button class="btn" onclick="go(5)">Keep going ✨</button>
+</section>
+
+<!-- 5 MEMORIES -->
+<section id="s5">
+<h2>Our beautiful memories ✨</h2>
+<p>Swipe through us 💖</p>
+<div style="position:relative;max-width:420px;width:100%;margin-top:16px">
+<img id="memoryImg" src="pic1.jpg" style="width:100%;border-radius:20px;aspect-ratio:3/4;object-fit:cover">
+<button onclick="prevPic()" style="position:absolute;left:10px;top:50%;background:white;border:none;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer">‹</button>
+<button onclick="nextPic()" style="position:absolute;right:10px;top:50%;background:white;border:none;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer">›</button>
+</div>
+<p id="memoryCaption" style="margin-top:10px;font-weight:700">Baby Shorouk 👶❤️ The cutest beginning</p>
+
+<p style="margin-top:24px;font-weight:700">Our favorite videos 🥹</p>
+<video controls playsinline src="video.mp4"></video>
+<p class="small">Video 1 - Who cares?? 🥹</p>
+<video controls playsinline src="video2.mp4"></video>
+<p class="small">Video 2 - Just us, laughing together 💖</p>
+
+<button class="btn" onclick="go(6)">Read your letters 💌</button>
+</section>
+
+<!-- 6 SHOROUK LETTERS -->
+<section id="s6">
+<h2>For my Shorouk</h2>
+<p>The world has many sunrises but I only wait for one</p>
+<div class="letters">
+<div class="letter"><b>S</b> - Soft as the first silk touching my skin</div>
+<div class="letter"><b>H</b> - Heart-stealer, with just one smile</div>
+<div class="letter"><b>O</b> - Only u can turn my darkest nights into joy</div>
+<div class="letter"><b>R</b> - Radiant, u don't need makeup, u glow</div>
+<div class="letter"><b>O</b> - Obsession, in the sweetest way</div>
+<div class="letter"><b>U</b> - Universe in your eyes</div>
+<div class="letter"><b>K</b> - Keeper of my heart</div>
+</div>
+<button class="btn" onclick="go(7)">Open your letter 💌</button>
+</section>
+
+<!-- 7 LETTER -->
+<section id="s7">
+<h2>A letter for you</h2>
+<div class="envelope" id="envelope" onclick="openLetter()">💌</div>
+<p id="tapText">Tap the envelope to open it</p>
+<div class="letter-box" id="letterText" style="display:none"></div>
+<button class="btn" id="toFinal" style="display:none" onclick="go(8)">One last thing 👑</button>
+</section>
+
+<!-- 8 FINAL -->
+<section id="s8">
+<div class="final">🧸🎁</div>
+<h1>HAPPY BIRTHDAY<br>SHOROUK!</h1>
+<p style="margin-top:12px">Queen of December & Queen of 24 👑<br>And finally, I love u from the bottom of my heart ♥️</p>
+<p style="margin-top:18px;font-weight:700">Made with love, just for you - Abdelrahman</p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script>
+function go(n){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  window.scrollTo(0,0);
+  if(n==2) confetti({particleCount:150,spread:80,origin:{y:.6}});
+}
+let blown=0;
+function blow(el){
+  if(el.classList.contains('off')) return;
+  el.classList.add('off');
+  blown++;
+  if(blown==3){
+    document.getElementById('cakeMsg').innerText='Happy Birthday Shorouk! 🎉 Make a wish!';
+    document.getElementById('toBalloons').style.display='block';
+    confetti({particleCount:200,spread:100});
+  }
+}
+function pop(el,id){
+  el.style.display='none';
+  document.getElementById(id).classList.add('show');
+  confetti({particleCount:60,spread:70});
+}
+let pics = ["pic1.jpg","pic2.jpg","pic3.jpg","pic4.jpg","pic5.jpg","pic6.jpg","pic7.jpg","pic8.jpg"];
+let caps = [
+"Baby Shorouk 👶❤️ The cutest beginning",
+"Us, in our favorite place 💛",
+"Who cares?? 🥹",
+"Our Vasko date ☕",
+"Mirror us 💖",
+"My favorite view is always you",
+"Just us, and a pink heart",
+"Queen with the Pyramids behind her 👑"
+];
+let pi = 0;
+function showPic(){
+  document.getElementById('memoryImg').src = pics[pi];
+  document.getElementById('memoryCaption').innerText = caps[pi];
+}
+function nextPic(){ pi = (pi+1)%pics.length; showPic(); }
+function prevPic(){ pi = (pi-1+pics.length)%pics.length; showPic(); }
+
+const fullText = `Happy birthday my heart's girl
+
+Every year u are the best thing for my heart, the best thing fate ever brought me. Every day with u feels like a celebration. Every year u are my beautiful one, my sweet one, my comfort, and my peace. Every year u just get more beautiful.
+
+I want to tell u today, happy birthday. U are honestly one of the kindest and purest souls I've ever met in my life and having u in my life is such a huge blessing. Ur kindness, your positivity, even your moodiness, everything about u just hits different for me. U really have a heart like I've never seen and your laugh, to me, is the best thing ever. When I hear it, it honestly makes my whole day better.
+
+And like Tamer Hosny said:
+ضحكتك مبتهزرش وجمالك ميتقدرش
+ويقلبي متستهترش بواحده في رقتها
+واحده زيك في جمالك في دلالك في شقاوتك في حلاوتك
+لو وقعت في ايدي هخلي نهارها مش فايت
+وياريت اليوم دا يجي
+
+I hope your day is beautiful. I hope u achieve everything you dream of and that you're always happy, at peace, and always smiling.
+
+And on this occasion I also wanted to tell u, u are my first love in my life and you'll be the last. But let me explain something to u. For me, u are the first person I've ever loved this much, the first girl I ever felt safe with, the first girl I changed myself for, the first different notification, the first girl I call as soon as something new happens in my life, the first girl I really want to be with for real, the first girl I feel good about myself when I'm with, the first girl who made me feel this feeling. You're the first of everything special and the last thing I'll ever love.
+
+And finally, I love u from the bottom of my heart ♥️`;
+
+let i=0, typing=false;
+function openLetter(){
+  if(typing) return;
+  typing=true;
+  document.getElementById('envelope').style.display='none';
+  document.getElementById('tapText').style.display='none';
+  let box=document.getElementById('letterText');
+  box.style.display='block';
+  let interval=setInterval(()=>{
+    box.textContent+=fullText[i];
+    i++;
+    if(i>=fullText.length){
+      clearInterval(interval);
+      document.getElementById('toFinal').style.display='block';
+      confetti({particleCount:150,spread:90});
+    }
+  },18);
+}
+setInterval(()=>{
+  let h=document.createElement('div');
+  h.className='heart';
+  h.innerText=['💖','💗','💕','❤️'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(14+Math.random()*18)+'px';
+  document.getElementById('hearts').appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+},700);
+</script>
+</body>
+</html>
